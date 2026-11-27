@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不定詞の正体を見破れ！｜学習塾omiiko</title>
+<style>
+:root{
+  --noun:#2b6cb0; --noun-bg:#e6f0fb;
+  --adj:#2f855a;  --adj-bg:#e6f5ec;
+  --adv:#c05621;  --adv-bg:#fdeee3;
+  --none:#6b6b6b; --none-bg:#efefef;
+  --ink:#1f2328; --sub:#5a6270; --line:#d9dde3; --bg:#f6f5f0; --card:#fff;
+  --ok:#2f855a; --ng:#c53030; --main:#1f2a44; --gold:#d69e2e;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.08rem}
+header{position:sticky;top:0;z-index:20;background:var(--main);color:#fff;padding:10px 16px}
+header .row{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+header h1{font-size:1rem;margin:0;white-space:nowrap}
+.bar{flex:1;height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+#pct{font-size:.85rem;min-width:3em;text-align:right}
+main{max-width:760px;margin:0 auto;padding:16px 14px 120px}
+
+/* start */
+.start{background:#fff;border-radius:16px;padding:26px 20px;text-align:center;border:1px solid var(--line);margin-top:20px}
+.start h2{margin:0 0 8px;font-size:1.5rem}
+.start p{color:var(--sub);margin:6px 0}
+.start input{font:inherit;font-size:1.1rem;padding:10px 14px;border-radius:10px;border:2px solid var(--line);width:min(280px,90%);text-align:center;margin:14px 0 6px}
+.btn{font:inherit;font-size:1rem;padding:10px 22px;border-radius:10px;border:0;background:var(--main);color:#fff;cursor:pointer}
+.btn:hover{opacity:.9}
+.btn.ghost{background:#fff;color:var(--main);border:1.5px solid var(--main)}
+
+/* stage header */
+.stage{margin:34px 0 10px;padding:16px 18px;border-radius:14px;background:var(--main);color:#fff}
+.stage small{opacity:.75;letter-spacing:.1em}
+.stage h2{margin:2px 0 4px;font-size:1.25rem}
+.stage p{margin:0;opacity:.9;font-size:.95rem}
+
+/* step card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px;margin:14px 0;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qtext{margin-bottom:6px}
+.qlabel{display:inline-block;font-size:.78rem;font-weight:700;color:#fff;background:var(--sub);border-radius:6px;padding:0 8px;margin-bottom:6px}
+.sent{background:#fafbfc;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.rm{border-bottom:3px solid var(--gold);transition:all .3s}
+.rm.gone{color:transparent;border-bottom-style:dashed;background:repeating-linear-gradient(45deg,#f3f3f3,#f3f3f3 4px,#fff 4px,#fff 8px)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.choices button,.word{font:inherit;padding:7px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:all .15s}
+.choices button:hover:not(:disabled),.word:hover:not(:disabled){border-color:var(--main);transform:translateY(-1px)}
+button.correct{background:#e6f5ec!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:700}
+button.wrong{background:#fdecec!important;border-color:var(--ng)!important;color:var(--ng)!important;text-decoration:line-through}
+button:disabled{cursor:default}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.word{font-family:Georgia,serif;font-size:1.08rem;padding:5px 10px}
+.fb{margin-top:10px;font-size:.96rem}
+.fb .msg{padding:10px 12px;border-radius:10px}
+.fb .hint{background:#fff8db;border:1px solid #f1d87a}
+.fb .good{background:#eaf6ef;border:1px solid #b5dfc5}
+.fb .reveal{background:#fdf0f0;border:1px solid #efc2c2}
+.fb .next{margin-top:10px}
+.ok{color:var(--ok)} .ng{color:var(--ng)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* rule unlocked */
+.rule-get{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fffbea;border:2px solid var(--gold)}
+.rule-get b{color:#8a6100}
+
+/* sort */
+.pool{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.scard{font-family:Georgia,serif;font-size:1.02rem;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;text-align:left}
+.scard.sel{border-color:var(--main);box-shadow:0 0 0 3px rgba(31,42,68,.15)}
+.bins{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.bin{border-radius:12px;border:2px solid;padding:8px;min-height:70px;cursor:pointer}
+.bin h4{margin:0 0 4px;font-size:.92rem}
+.bin .in{font-family:Georgia,serif;font-size:.85rem;color:var(--sub)}
+.bin .in div{padding:2px 0;border-top:1px dotted #ccc}
+.b-noun{border-color:var(--noun);background:var(--noun-bg)} .b-noun h4{color:var(--noun)}
+.b-adj{border-color:var(--adj);background:var(--adj-bg)} .b-adj h4{color:var(--adj)}
+.b-adv{border-color:var(--adv);background:var(--adv-bg)} .b-adv h4{color:var(--adv)}
+.b-none{border-color:var(--none);background:var(--none-bg)} .b-none h4{color:var(--none)}
+
+/* order */
+.answer-line,.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;padding:8px;border-radius:10px}
+.answer-line{border:2px dashed var(--line);background:#fcfcfd;margin-top:8px}
+.tile{font-family:Georgia,serif;font-size:1.02rem;padding:5px 12px;border-radius:8px;border:1.5px solid var(--main);background:#fff;cursor:pointer;user-select:none}
+.tile.used{visibility:hidden}
+.ctrl{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+textarea{width:100%;font:inherit;font-family:Georgia,serif;font-size:1.05rem;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);margin-top:8px;resize:vertical}
+
+/* stage clear */
+.clear{text-align:center;background:linear-gradient(135deg,#fffbea,#fff);border:2px solid var(--gold);border-radius:14px;padding:18px;margin:16px 0;animation:pop .4s}
+.stars{font-size:2rem;color:var(--gold);letter-spacing:.2em}
+
+/* note */
+#noteBtn{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--gold);color:#fff;border:0;border-radius:99px;padding:12px 18px;font:inherit;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer;display:none}
+#noteBtn.flash{animation:flash 1s 2}
+@keyframes flash{50%{transform:scale(1.15)}}
+#note{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
+#note.show{display:flex}
+#note .panel{background:#fffdf5;width:min(760px,100%);max-height:80vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px}
+#note h3{margin:0 0 10px}
+.notelist li{margin:8px 0;padding:8px 10px;background:#fff;border-left:5px solid var(--gold);border-radius:6px;list-style:none}
+.notelist{padding:0;margin:0}
+
+.final{background:#fff;border:2px solid var(--main);border-radius:16px;padding:20px;margin:24px 0;animation:pop .4s}
+.final h2{margin-top:0}
+@media print{
+  header,#noteBtn,#note,.btn,.ctrl,.choices,.words,.pool,.answer-line,.tiles,textarea{display:none!important}
+  .card,.stage,.clear{display:none!important}
+  .final{border:0}
+}
+</style>
+</head>
+<body>
+<header><div class="row"><h1>不定詞の正体を見破れ！</h1><div class="bar"><i id="bar"></i></div><span id="pct">0%</span></div></header>
+
+<main id="flow">
+  <div class="start" id="start">
+    <h2>不定詞の正体を見破れ！</h2>
+    <p>問題を解いていくと、不定詞のルールが<b>自分の手で</b>見つかるようになっています。</p>
+    <p>見つけたルールは「マイルールノート」にたまっていきます。</p>
+    <input id="nameIn" placeholder="名前（ニックネームでもOK）" maxlength="12">
+    <div><button class="btn" id="go">スタート ▶</button></div>
+    <p style="font-size:.85rem;margin-top:14px">全6ステージ ｜ 間違えてもヒントが出るので大丈夫</p>
+  </div>
+</main>
+
+<button id="noteBtn">📒 マイルールノート <span id="noteN">0</span></button>
+<div id="note"><div class="panel">
+  <h3>📒 <span id="noteName"></span>のマイルールノート</h3>
+  <ul class="notelist" id="noteList"></ul>
+  <div style="text-align:right;margin-top:12px"><button class="btn" id="noteClose">閉じる</button></div>
+</div></div>
+
+<script>
+/* =========================================================
+   ステージデータ
+   type: choice / remove / tap / sort / order / write
+   rule: 正解後にマイルールノートへ追加される文
+   ========================================================= */
+const STAGES=[
+{
+ title:"to の正体を見破れ",
+ intro:"英語には「to」がたくさん出てくる。でも、全部同じ to じゃないんだ。",
+ steps:[
+  {type:"choice",
+   q:`2つの文を見くらべよう。<div class="sent en">(A) I went to the park.<br>(B) I went to the park <b>to run</b>.</div>(B) の太字の <b>to</b> のすぐ後ろに来ている語は何？`,
+   opts:["名詞","動詞の原形","形容詞"],a:1,
+   hint:"run は「走る」。人やモノの名前？それとも動作？",
+   ok:"run は動詞の原形。(A) の to のあとは the park（名詞）だったね。to のあとに<b>動詞の原形</b>が来る形を<b>不定詞</b>と呼ぶよ。"},
+  {type:"tap",
+   q:"<b>不定詞の to</b> をタップしよう。",
+   s:"I went to the library to borrow a book.",target:"to",n:1,
+   hint:"to は2つある。すぐ後ろが動詞の原形なのはどっち？",
+   ok:"to borrow（借りる）の to が不定詞。to the library の to は「〜へ」の意味の前置詞。"},
+  {type:"tap",
+   q:"もう一問。<b>不定詞の to</b> をタップしよう。",
+   s:"She wants to go to Kyoto.",target:"to",n:0,
+   hint:"go は動作、Kyoto は地名。",
+   ok:"to go が不定詞。to Kyoto は前置詞の to だね。"},
+  {type:"choice",
+   q:"ここまでで発見したことをまとめよう。不定詞とは？",
+   opts:["to ＋ 名詞","to ＋ 動詞の原形","to ＋ 動詞の -ing 形"],a:1,
+   hint:"run, borrow, go … to のあとは何の形だった？",
+   ok:"そのとおり！",
+   rule:"<b>不定詞 ＝ to ＋ 動詞の原形</b>。to のすぐ後ろが名詞なら、それは前置詞の to（〜へ）。"}
+ ]},
+{
+ title:"消してみよう",
+ intro:"下線部を ✂ で消すと、文はどうなる？ 実験してみよう。",
+ steps:[
+  {type:"remove",
+   s:"I want [[to eat ramen]].",
+   q:"消したあとの文「I want.」は、これで意味が通じる？",
+   opts:["通じる","「何を？」となって足りない"],a:1,
+   hint:"「私は望む。」…何を？",
+   ok:"to eat ramen は「何を望むか」＝ want の<b>目的語（O）</b>だったんだ。"},
+  {type:"remove",
+   s:"[[To swim in the sea]] is fun.",
+   q:"消したあとの文「is fun.」は、これで意味が通じる？",
+   opts:["通じる","「何が？」となって足りない"],a:1,
+   hint:"「…は楽しい」…何が？",
+   ok:"To swim in the sea は文の<b>主語（S）</b>だった。"},
+  {type:"remove",
+   s:"My dream is [[to be a vet]].",
+   q:"消したあとの文「My dream is.」は？",
+   opts:["通じる","「夢は…何？」となって足りない"],a:1,
+   hint:"「私の夢は〜だ」の「〜」がない。",
+   ok:"to be a vet は<b>補語（C）</b>。My dream ＝ to be a vet の関係。（vet ＝ 獣医）"},
+  {type:"choice",
+   q:`3つの to 〜 にぴったりの日本語は？<div class="sent en">I want to eat ramen.<br>→ ラーメンを食べる（　　）を望む</div>`,
+   opts:["ための","こと","ために"],a:1,
+   hint:"「食べる○○が好き」「泳ぐ○○は楽しい」と同じ。",
+   ok:"「〜すること」。名詞と同じように S・O・C になれるね。"},
+  {type:"choice",
+   q:"消すと文がこわれる＝S・O・C になる＝名詞と同じ働き。この用法に名前をつけるなら？",
+   opts:["名詞的用法","形容詞的用法","副詞的用法"],a:0,
+   hint:"「名詞と同じ働き」がヒント。",
+   ok:"正式な名前も<b>名詞的用法</b>だよ。",
+   rule:"<b><span style='color:#2b6cb0'>名詞的用法</span>「〜すること」</b>：文の S・O・C になる。消すと文がこわれる。<br><span class='en'>I want <u>to eat ramen</u>.</span>"},
+  {type:"choice",
+   q:`チャレンジ！<div class="sent en">It is fun to swim in the sea.</div>この文で「楽しい」のは何？`,
+   opts:["It（それ）","to swim in the sea（海で泳ぐこと）"],a:1,
+   hint:"さっきの To swim in the sea is fun. と見くらべてみよう。",
+   ok:"主語が長いと、英語は <b>It</b> を仮に置いて本当の主語を後ろに回すんだ。この It は「それ」と訳さない。",
+   rule:"<b>It is 〜 to <i>do</i></b>：It は仮の主語。本当の主語は to 以下（名詞的用法）。<br><span class='en'>It is fun <u>to swim in the sea</u>.</span>"}
+ ]},
+{
+ title:"だれを説明している？",
+ intro:"今度は、消しても文がこわれない不定詞が登場。いったい何をしているんだろう？",
+ steps:[
+  {type:"remove",
+   s:"I have homework [[to finish]].",
+   q:"消したあとの文「I have homework.」は？",
+   opts:["通じる","足りない"],a:0,
+   hint:"「私は宿題がある。」…ちゃんとした文？",
+   ok:"通じる！ つまりこれは名詞的用法じゃない。では to finish は何をしているのかな？"},
+  {type:"tap",
+   q:"to finish は、どの語をくわしく説明している？ その語をタップ。",
+   s:"I have homework to finish.",target:"homework",n:0,
+   hint:"「終わらせる○○」…何を終わらせる？",
+   ok:"「終わらせるべき<b>宿題</b>」。直前の名詞 homework を説明していた。"},
+  {type:"tap",
+   q:"to drink が説明している語をタップ。",
+   s:"Do you have anything to drink?",target:"anything",n:0,
+   hint:"「飲むための○○」",
+   ok:"「何か飲むもの」。anything を説明。"},
+  {type:"tap",
+   q:"to visit が説明している語をタップ。",
+   s:"Kyoto has many places to visit.",target:"places",n:0,
+   hint:"「訪れるべき○○」",
+   ok:"「訪れるべき場所」。places を説明。"},
+  {type:"choice",
+   q:"気づいたかな？ 説明されている語はいつも、to の直前にある（　　）。",
+   opts:["動詞","名詞","形容詞"],a:1,
+   hint:"homework, anything, places の共通点は？",
+   ok:"名詞を説明するのは本来「形容詞」の仕事。だから…",
+   rule:"<b><span style='color:#2f855a'>形容詞的用法</span>「〜するための／〜すべき」</b>：<b>名詞 ＋ to <i>do</i></b> で、名詞を後ろから説明する。<br><span class='en'>homework <u>to finish</u> / anything <u>to drink</u></span>"},
+  {type:"choice",
+   q:`パズル！「話し相手の友達」を英語にしたい。<div class="sent en">a friend to talk (　　)</div>`,
+   opts:["（何も入れない）","with","to"],a:1,
+   hint:"「友達<b>と</b>話す」を英語にすると talk ___ a friend。",
+   ok:"talk <b>with</b> a friend だから、a friend to talk <b>with</b>。前置詞が最後に残るんだ。"},
+  {type:"choice",
+   q:`同じ考え方で「住むための家」は？<div class="sent en">a house to live (　　)</div>`,
+   opts:["in","at","（何も入れない）"],a:0,
+   hint:"「家<b>に</b>住む」＝ live ___ a house。",
+   ok:"live <b>in</b> a house → a house to live <b>in</b>。",
+   rule:"形容詞的用法では<b>前置詞が最後に残る</b>ことがある。元の形に戻すとわかる。<br><span class='en'>a friend to talk <b>with</b>（← talk with a friend）</span>"},
+  {type:"order",
+   q:"並べ替えて「何か冷たい飲み物がほしい」にしよう。",
+   pre:"I want",post:".",w:["something","cold","to","drink"],
+   hint:"something のように -thing で終わる語は、形容詞を<b>後ろ</b>につける。",
+   ok:"-thing ＋ 形容詞 ＋ to <i>do</i> の順番。",
+   rule:"<b>-thing ＋ 形容詞 ＋ to <i>do</i></b> の語順。<br><span class='en'>something <b>cold</b> to drink</span>"}
+ ]},
+{
+ title:"「なぜ？」に答える不定詞",
+ intro:"最後の用法。消しても文はこわれない。でも名詞を説明しているわけでもない…？",
+ steps:[
+  {type:"remove",
+   s:"I went to the station [[to meet my aunt]].",
+   q:"消したあとの「I went to the station.」は？",
+   opts:["通じる","足りない"],a:0,
+   hint:"「私は駅へ行った。」",
+   ok:"通じるね。じゃあ to meet my aunt は何のためにあるんだろう？"},
+  {type:"choice",
+   q:`この文は、どんな質問に答えている？<div class="sent en">I went to the station to meet my aunt.</div>`,
+   opts:["どこへ行ったの？","なぜ（何のために）行ったの？","だれと行ったの？"],a:1,
+   hint:"to meet my aunt ＝ おばに会う…",
+   ok:"「おばに会う<b>ために</b>」行った。行った<b>目的</b>を説明しているね。"},
+  {type:"choice",
+   q:"to meet my aunt を、直前の名詞 station の説明として読んでみると…？",
+   opts:["「おばに会うための駅」← 自然","「おばに会うための駅」← 不自然。「会うために行った」が自然"],a:1,
+   hint:"「おばに会うための駅」ってどんな駅？",
+   ok:"名詞 station ではなく、動詞 went にかかっている。名詞以外を説明するのは「副詞」の仕事。",
+   rule:"<b><span style='color:#c05621'>副詞的用法①</span> 目的「〜するために」</b>：動詞にかかり「なぜ？」に答える。消しても文はこわれない。<br><span class='en'>I went to the station <u>to meet my aunt</u>.</span>"},
+  {type:"choice",
+   q:`次の文。<div class="sent en">I was happy to see you.</div>「なぜうれしかったの？」に答えているのは？`,
+   opts:["I was","happy","to see you"],a:2,
+   hint:"うれしい理由はどこ？",
+   ok:"to see you が、うれしい気持ちの<b>原因</b>を表している。"},
+  {type:"choice",
+   q:"では I was happy to see you. の日本語訳として自然なのは？",
+   opts:["あなたに会うことがうれしかった","あなたに会えてうれしかった","あなたに会うためにうれしかった"],a:1,
+   hint:"「〜して」「〜できて」と訳すと気持ちの原因になる。",
+   ok:"「会えて」うれしい。happy / glad / sad / surprised / sorry など<b>気持ちを表す語のあと</b>によく出るよ。",
+   rule:"<b><span style='color:#c05621'>副詞的用法②</span> 感情の原因「〜して」</b>：happy / glad / sad / surprised / sorry ＋ to <i>do</i>。<br><span class='en'>I was happy <u>to see you</u>.</span>"}
+ ]},
+{
+ title:"仕分けチャレンジ",
+ intro:"ここまでの発見を使って、カードを正しい箱に入れよう。カードをタップ → 箱をタップ。",
+ steps:[
+  {type:"sort",
+   q:"下線部の用法で仕分けしよう。<b>不定詞じゃないもの</b>も混ざっているよ！",
+   cards:[
+    {t:"I hope <u>to see you soon</u>.",b:"noun",e:"hope の目的語（何を望む？）"},
+    {t:"I have no time <u>to rest</u>.",b:"adj",e:"time を説明「休む時間」"},
+    {t:"She studied hard <u>to become a nurse</u>.",b:"adv",e:"「看護師になるために」＝目的"},
+    {t:"I walk <u>to school</u>.",b:"none",e:"to ＋ 名詞 → 前置詞の to"},
+    {t:"Her job is <u>to teach math</u>.",b:"noun",e:"is のあとの補語（C）"},
+    {t:"There are many books <u>to read</u> here.",b:"adj",e:"books を説明「読むべき本」"},
+    {t:"We were sad <u>to hear that</u>.",b:"adv",e:"sad の原因「それを聞いて」"},
+    {t:"It is easy <u>to make curry</u>.",b:"noun",e:"It は仮の主語。本当の主語"},
+    {t:"Give me something <u>to write with</u>.",b:"adj",e:"something を説明（write with ＝ 〜で書く）"},
+    {t:"He came here <u>to help us</u>.",b:"adv",e:"「私たちを助けるために」＝目的"},
+    {t:"I talked <u>to my teacher</u>.",b:"none",e:"to ＋ 名詞 → 前置詞の to"},
+    {t:"<u>To read comics</u> is fun.",b:"noun",e:"文の主語（S）"}
+   ],
+   ok:"全部仕分けできた！",
+   rule:"<b>見分けの3ステップ</b><br>① to のあとが動詞の原形か確認（名詞なら前置詞）<br>② 消すと文がこわれる → 名詞的<br>③ 直前の名詞を説明 → 形容詞的／「なぜ？」に答える → 副詞的"}
+ ]},
+{
+ title:"ボス戦",
+ intro:"いよいよ最終ステージ。英検形式の問題と英作文で、見つけたルールを使いこなそう！",
+ steps:[
+  {type:"choice",q:`<span class="qlabel">4択</span><div class="sent en">I don't have time (　　) TV tonight.</div>`,
+   opts:["watch","watching","to watch","watched"],a:2,hint:"time を後ろから説明したい。",ok:"形容詞的用法「テレビを見る時間」。"},
+  {type:"choice",q:`<span class="qlabel">4択</span><div class="sent en">Ken hopes (　　) a doctor in the future.</div>`,
+   opts:["become","to become","becoming","became"],a:1,hint:"hope の「何を？」にあたる部分。",ok:"hope to <i>do</i>（名詞的用法）。"},
+  {type:"choice",q:`<span class="qlabel">4択</span><div class="sent en">My sister went to the library (　　) for the test.</div>`,
+   opts:["study","studies","studied","to study"],a:3,hint:"なぜ図書館へ行った？",ok:"目的の副詞的用法「テスト勉強をするために」。"},
+  {type:"choice",q:`<span class="qlabel">4択</span><div class="sent en">There is nothing (　　) about.</div>`,
+   opts:["to worry","worry","worrying","worried"],a:0,hint:"nothing を説明。worry about 〜「〜を心配する」。",ok:"「心配することは何もない」。about が残る形。"},
+  {type:"choice",q:`<span class="qlabel">4択</span><div class="sent en">She has no one to (　　).</div>`,
+   opts:["talk","talk with","talking","talked"],a:1,hint:"「だれかと話す」＝ talk ___ someone。",ok:"「話し相手がいない」。前置詞 with が残る。"},
+  {type:"choice",q:`<span class="qlabel">4択</span><div class="sent en">I'm sorry (　　) you wait so long.</div>`,
+   opts:["make","to make","made","makes"],a:1,hint:"sorry（気持ち）の原因は？",ok:"「長く待たせてしまって」すみません＝感情の原因。"},
+  {type:"order",q:"<span class='qlabel'>並べ替え</span> 彼女の夢は動物園で働くことです。",
+   pre:"Her dream",post:".",w:["is","to","work","at","a zoo"],hint:"My dream is to be a vet. と同じ形。",ok:"補語になる名詞的用法。"},
+  {type:"order",q:"<span class='qlabel'>並べ替え</span> 今日はやるべきことがたくさんある。",
+   pre:"I have",post:"today.",w:["a lot of","things","to","do"],hint:"名詞（things）＋ to do。",ok:"形容詞的用法。"},
+  {type:"order",q:"<span class='qlabel'>並べ替え</span> 英語を毎日勉強することは大切だ。",
+   pre:"It",post:"every day.",w:["is","important","to","study","English"],hint:"It は仮の主語。",ok:"It is 〜 to <i>do</i>。"},
+  {type:"order",q:"<span class='qlabel'>並べ替え</span> その知らせを聞いて私たちは驚いた。",
+   pre:"We",post:"the news.",w:["were","surprised","to","hear"],hint:"気持ちの語 ＋ to do。",ok:"感情の原因の副詞的用法。"},
+  {type:"write",q:"<span class='qlabel'>英作文</span> 私は将来、海外で働きたい。",
+   ans:["I want to work abroad in the future.","In the future, I want to work abroad.","I want to work abroad in future."],
+   ok:"want to <i>do</i>（名詞的用法）。"},
+  {type:"write",q:"<span class='qlabel'>英作文</span> 何か読むものを持っていますか。",
+   ans:["Do you have anything to read?","Do you have something to read?"],
+   ok:"anything to read（形容詞的用法）。疑問文では anything がふつう。"},
+  {type:"write",q:"<span class='qlabel'>英作文</span> 彼は英語を勉強するためにカナダへ行った。",
+   ans:["He went to Canada to study English.","He went to Canada in order to study English."],
+   ok:"目的の副詞的用法。went to Canada の to は前置詞。"}
+ ]}
+];
+
+/* =========================================================
+   エンジン
+   ========================================================= */
+const PRAISE=["正解！","その通り！","見破ったね！","いいね！","さすが！","バッチリ！"];
+const flow=document.getElementById('flow');
+let NAME="あなた", rules=[], si=0, sti=0, stageMiss=0, firstOK=0, answered=0, stars=[];
+const TOTAL=STAGES.reduce((n,s)=>n+s.steps.length,0);
+
+const $=s=>document.querySelector(s);
+const praise=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+function scrollTo_(el){setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),60);}
+function progress(){const p=Math.round(answered/TOTAL*100);$('#bar').style.width=p+"%";$('#pct').textContent=p+"%";}
+
+function addCard(html){const c=document.createElement('div');c.className='card';c.innerHTML=html;flow.appendChild(c);scrollTo_(c);return c;}
+
+/* 正解・不正解の共通処理 */
+function feedback(fb,kind,html){fb.innerHTML=`<div class="msg ${kind}">${html}</div>`;}
+function finishStep(card,step,first,html){
+  const fb=card.querySelector('.fb')||card.appendChild(Object.assign(document.createElement('div'),{className:'fb'}));
+  feedback(fb,first?'good':'reveal',html);
+  if(step.rule){
+    rules.push(step.rule);
+    const r=document.createElement('div');r.className='rule-get';
+    r.innerHTML=`📒 <b>ルール発見！ノートに追加しました</b><br>${step.rule}`;
+    fb.appendChild(r);
+    $('#noteN').textContent=rules.length;
+    const nb=$('#noteBtn');nb.classList.remove('flash');void nb.offsetWidth;nb.classList.add('flash');
+  }
+  const b=document.createElement('button');b.className='btn next';b.textContent='次へ ▶';
+  b.onclick=()=>{b.remove();answered++;if(first)firstOK++;else stageMiss++;progress();sti++;nextStep();};
+  fb.appendChild(b);scrollTo_(b);
+}
+
+/* --- choice --- */
+function doChoice(step,card,box){
+  box.insertAdjacentHTML('beforeend',`<div class="qtext">${step.q}</div><div class="choices"></div><div class="fb"></div>`);
+  const ch=box.querySelector('.choices:last-of-type')||box.querySelector('.choices');
+  const fb=card.querySelector('.fb');let miss=0;
+  step.opts.forEach((o,k)=>{
+    const b=document.createElement('button');b.innerHTML=/^[A-Za-z(]/.test(o)?`<span class="en">${o}</span>`:o;
+    b.onclick=()=>{
+      if(k===step.a){
+        ch.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('correct');
+        finishStep(card,step,miss===0,`<b class="ok">${NAME}さん、${praise()}</b> ${step.ok}`);
+      }else{
+        miss++;b.classList.add('wrong');b.disabled=true;card.classList.add('shake');setTimeout(()=>card.classList.remove('shake'),400);
+        if(miss>=2){
+          ch.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===step.a)x.classList.add('correct');});
+          finishStep(card,step,false,`<b class="ng">答えは「${step.opts[step.a]}」</b> ${step.ok}`);
+        }else feedback(fb,'hint',`💡 ヒント：${step.hint}`);
+      }
+    };
+    ch.appendChild(b);
+  });
+}
+
+/* --- remove（消してみる） --- */
+function doRemove(step,card){
+  const html=step.s.replace(/\[\[(.+?)\]\]/,'<span class="rm">$1</span>');
+  card.innerHTML=`<div class="qtext">✂ 下線部を消してみよう。</div><div class="sent en">${html}</div>
+    <button class="btn ghost cut">✂ 消してみる</button><div class="after"></div>`;
+  const rm=card.querySelector('.rm'),btn=card.querySelector('.cut');let asked=false;
+  btn.onclick=()=>{
+    rm.classList.toggle('gone');btn.textContent=rm.classList.contains('gone')?'↩ 元に戻す':'✂ 消してみる';
+    if(!asked){asked=true;doChoice(step,card,card.querySelector('.after'));}
+  };
+}
+
+/* --- tap（語をタップ） --- */
+function doTap(step,card){
+  card.innerHTML=`<div class="qtext">👆 ${step.q}</div><div class="words"></div><div class="fb"></div>`;
+  const wbox=card.querySelector('.words'),fb=card.querySelector('.fb');let miss=0,count=0,targetIdx=-1;
+  const words=step.s.split(' ');
+  words.forEach((w,i)=>{if(w.replace(/[.,?!]/g,'')===step.target){if(count===step.n)targetIdx=i;count++;}});
+  words.forEach((w,i)=>{
+    const b=document.createElement('button');b.className='word';b.textContent=w;
+    b.onclick=()=>{
+      if(i===targetIdx){
+        wbox.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('correct');
+        finishStep(card,step,miss===0,`<b class="ok">${NAME}さん、${praise()}</b> ${step.ok}`);
+      }else{
+        miss++;b.classList.add('wrong');b.disabled=true;
+        if(miss>=2){
+          wbox.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===targetIdx)x.classList.add('correct');});
+          finishStep(card,step,false,`<b class="ng">答えは「${words[targetIdx].replace(/[.,?!]/g,'')}」</b> ${step.ok}`);
+        }else feedback(fb,'hint',`💡 ヒント：${step.hint}`);
+      }
+    };
+    wbox.appendChild(b);
+  });
+}
+
+/* --- sort（仕分け） --- */
+function doSort(step,card){
+  const BINS={noun:"名詞的",adj:"形容詞的",adv:"副詞的",none:"不定詞じゃない"};
+  card.innerHTML=`<div class="qtext">🗂 ${step.q}</div><div class="pool"></div>
+    <div class="bins">${Object.keys(BINS).map(k=>`<div class="bin b-${k}" data-b="${k}"><h4>${BINS[k]}</h4><div class="in"></div></div>`).join('')}</div><div class="fb"></div>`;
+  const pool=card.querySelector('.pool'),fb=card.querySelector('.fb');
+  let sel=null,miss=0,left=step.cards.length;
+  shuffle(step.cards).forEach(c=>{
+    const b=document.createElement('button');b.className='scard';b.innerHTML=c.t;b._c=c;
+    b.onclick=()=>{pool.querySelectorAll('.scard').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;
+      feedback(fb,'hint','このカードをどの箱に入れる？ 箱をタップしよう。');};
+    pool.appendChild(b);
+  });
+  card.querySelectorAll('.bin').forEach(bin=>{
+    bin.onclick=()=>{
+      if(!sel){feedback(fb,'hint','先にカードをタップして選んでね。');return;}
+      const c=sel._c;
+      if(bin.dataset.b===c.b){
+        bin.querySelector('.in').insertAdjacentHTML('beforeend',`<div>${c.t}</div>`);
+        sel.remove();sel=null;left--;
+        feedback(fb,'good',`<b class="ok">${praise()}</b> ${c.e}（のこり ${left} 枚）`);
+        if(left===0)finishStep(card,step,miss<=1,`<b class="ok">${NAME}さん、${step.ok}</b> ミス ${miss} 回`);
+      }else{
+        miss++;bin.classList.add('shake');setTimeout(()=>bin.classList.remove('shake'),400);
+        feedback(fb,'hint',`💡 おしい！ ルールノートを見直してみよう。<br>ヒント：${c.b==='none'?'to のすぐ後ろは動詞の原形？':'下線部を消したら文はこわれる？ 直前の名詞を説明してる？ 「なぜ？」に答えてる？'}`);
+      }
+    };
+  });
+}
+
+/* --- order（並べ替え） --- */
+function doOrder(step,card){
+  card.innerHTML=`<div class="qtext">🧩 ${step.q}</div><div class="en" style="margin-top:4px">${step.pre} ＿＿＿＿ ${step.post}</div>
+    <div class="answer-line"></div><div class="tiles"></div>
+    <div class="ctrl"><button class="btn chk">答え合わせ</button><button class="btn ghost clr">やり直す</button></div><div class="fb"></div>`;
+  const line=card.querySelector('.answer-line'),tiles=card.querySelector('.tiles'),fb=card.querySelector('.fb');
+  let miss=0,done=false;
+  const build=()=>{line.innerHTML='';tiles.innerHTML='';
+    shuffle(step.w).forEach(w=>{
+      const t=document.createElement('span');t.className='tile';t.textContent=w;
+      t.onclick=()=>{if(done||t.classList.contains('used'))return;t.classList.add('used');
+        const p=document.createElement('span');p.className='tile';p.textContent=w;
+        p.onclick=()=>{if(done)return;p.remove();t.classList.remove('used');};line.appendChild(p);};
+      tiles.appendChild(t);});};
+  build();
+  card.querySelector('.clr').onclick=()=>{if(!done)build();};
+  card.querySelector('.chk').onclick=()=>{
+    if(done)return;
+    const ans=[...line.children].map(x=>x.textContent);
+    if(ans.length<step.w.length){feedback(fb,'hint','全部の語句を並べてから答え合わせしよう。');return;}
+    const full=`<span class="en">${step.pre} <b>${step.w.join(' ')}</b> ${step.post}</span>`;
+    if(ans.join(' ')===step.w.join(' ')){done=true;card.querySelector('.ctrl').remove();
+      finishStep(card,step,miss===0,`<b class="ok">${NAME}さん、${praise()}</b> ${full}<br>${step.ok}`);}
+    else{miss++;card.classList.add('shake');setTimeout(()=>card.classList.remove('shake'),400);
+      if(miss>=2){done=true;card.querySelector('.ctrl').remove();finishStep(card,step,false,`<b class="ng">正解はこちら</b> ${full}<br>${step.ok}`);}
+      else feedback(fb,'hint',`💡 ヒント：${step.hint}　（並べた語をタップすると戻せるよ）`);}
+  };
+}
+
+/* --- write（英作文） --- */
+function doWrite(step,card){
+  card.innerHTML=`<div class="qtext">✏️ ${step.q}</div><textarea rows="2" placeholder="英語で書いてみよう"></textarea>
+    <div class="ctrl"><button class="btn chk">答え合わせ</button></div><div class="fb"></div>`;
+  const ta=card.querySelector('textarea'),fb=card.querySelector('.fb');
+  card.querySelector('.chk').onclick=()=>{
+    if(!ta.value.trim()){feedback(fb,'hint','まずは書いてみよう。間違えてもOK！');return;}
+    card.querySelector('.ctrl').remove();ta.readOnly=true;
+    if(step.ans.some(a=>norm(a)===norm(ta.value))){
+      finishStep(card,step,true,`<b class="ok">${NAME}さん、完璧！</b> ${step.ok}`);return;}
+    fb.innerHTML=`<div class="msg hint">解答例：<span class="en"><b>${step.ans[0]}</b></span><br>${step.ok}<br>自分の英文とくらべてみよう。意味が同じなら正解だよ。</div>
+      <div class="ctrl"><button class="btn y">合っていた</button><button class="btn ghost n">ちょっと違った</button></div>`;
+    fb.querySelector('.y').onclick=()=>finishStep(card,step,true,`<b class="ok">いいね！</b> 解答例：<span class="en">${step.ans[0]}</span>`);
+    fb.querySelector('.n').onclick=()=>finishStep(card,step,false,`<b>OK、次で取り返そう！</b> 解答例：<span class="en">${step.ans[0]}</span><br>${step.ok}`);
+  };
+}
+
+/* --- 進行 --- */
+function stageHeader(){
+  const s=STAGES[si];const h=document.createElement('div');h.className='stage';
+  h.innerHTML=`<small>STAGE ${si+1} / ${STAGES.length}</small><h2>${s.title}</h2><p>${s.intro}</p>`;
+  flow.appendChild(h);scrollTo_(h);
+}
+function nextStep(){
+  const st=STAGES[si];
+  if(sti>=st.steps.length){
+    const n=stageMiss===0?3:stageMiss<=2?2:1;stars.push(n);
+    const c=document.createElement('div');c.className='clear';
+    c.innerHTML=`<div>STAGE ${si+1} クリア！</div><div class="stars">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div>
+      <div>${n===3?'ノーミス！すばらしい！':n===2?'よくできました！':'ルールノートで復習しておこう！'}</div>
+      <div style="margin-top:10px"><button class="btn">${si+1<STAGES.length?'次のステージへ ▶':'結果を見る ▶'}</button></div>`;
+    flow.appendChild(c);scrollTo_(c);
+    c.querySelector('button').onclick=e=>{e.target.remove();si++;sti=0;stageMiss=0;
+      if(si<STAGES.length){stageHeader();nextStep();}else finale();};
+    return;
+  }
+  const step=st.steps[sti];const card=addCard('');
+  ({choice:()=>doChoice(step,card,card),remove:()=>doRemove(step,card),tap:()=>doTap(step,card),
+    sort:()=>doSort(step,card),order:()=>doOrder(step,card),write:()=>doWrite(step,card)})[step.type]();
+}
+function finale(){
+  const f=document.createElement('div');f.className='final';
+  const total=stars.reduce((a,b)=>a+b,0);
+  f.innerHTML=`<h2>🏆 ${NAME}さん、全ステージクリア！</h2>
+    <p>一発正解：<b>${firstOK} / ${TOTAL}</b> 問　｜　スター：<b>${total} / ${STAGES.length*3}</b></p>
+    <p>${STAGES.map((s,i)=>`STAGE${i+1} ${'★'.repeat(stars[i])}${'☆'.repeat(3-stars[i])}`).join('　')}</p>
+    <h3>📒 ${NAME}さんが見つけたルール</h3>
+    <ul class="notelist">${rules.map(r=>`<li>${r}</li>`).join('')}</ul>
+    <div class="ctrl" style="margin-top:14px"><button class="btn pr">ルールノートを印刷する</button><button class="btn ghost re">もう一度挑戦する</button></div>`;
+  flow.appendChild(f);scrollTo_(f);
+  f.querySelector('.pr').onclick=()=>window.print();
+  f.querySelector('.re').onclick=()=>location.reload();
+}
+
+/* --- スタート & ノート --- */
+try{const n=localStorage.getItem('futeishi-name');if(n)$('#nameIn').value=n;}catch(e){}
+$('#go').onclick=()=>{
+  const v=$('#nameIn').value.trim();if(v){NAME=v;try{localStorage.setItem('futeishi-name',v);}catch(e){}}
+  $('#start').remove();$('#noteBtn').style.display='block';$('#noteName').textContent=NAME+'さん';
+  stageHeader();nextStep();
+};
+$('#nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click();});
+$('#noteBtn').onclick=()=>{
+  $('#noteList').innerHTML=rules.length?rules.map(r=>`<li>${r}</li>`).join(''):'<li>まだルールは見つかっていないよ。問題を解いて発見しよう！</li>';
+  $('#note').classList.add('show');
+};
+$('#noteClose').onclick=()=>$('#note').classList.remove('show');
+$('#note').onclick=e=>{if(e.target.id==='note')$('#note').classList.remove('show');};
+</script>
+</body>
+</html>

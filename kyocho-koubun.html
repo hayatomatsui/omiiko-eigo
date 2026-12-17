@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 21 強調構文 It is really B that ～ 練習ノート</title>
+<meta name="claude:search" content="強調構文 It is B that の頻出形を例文で練習する英文法教材。構文の枠と強調される語を表示し、和訳と音読で確認できる。強調される語を選ぶ三択クイズもある。">
+<style>
+:root{--red:#d9555c;--pink:#f6e6e4;--ink:#222;--muted:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#fbf6f5;color:var(--ink);line-height:1.7}
+header{background:var(--red);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:1.2rem}
+header p{margin:4px 0 0;font-size:.85rem;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:16px}
+.mode{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.mode button,.btns button{border:1px solid var(--red);background:#fff;color:var(--red);border-radius:20px;padding:6px 14px;font-size:.9rem;cursor:pointer}
+.mode button.on{background:var(--red);color:#fff}
+h2{font-size:1rem;color:var(--red);border-left:5px solid var(--red);padding-left:8px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #ecd2cf;border-radius:10px;padding:14px;margin:10px 0}
+.tag{display:inline-block;background:var(--pink);color:var(--red);font-size:.75rem;border-radius:4px;padding:1px 8px;margin-bottom:6px}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.1rem}
+.frame{transition:.2s}
+.show .frame{background:#555;color:#fff;border-radius:3px;padding:0 3px}
+.show .focus{border-bottom:3px solid var(--red);font-weight:bold}
+.ja,.note{display:none;margin-top:8px;font-size:.95rem}
+.note{color:var(--muted);font-size:.85rem}
+.open-ja .ja,.open-ja .note{display:block}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.quiz{margin-top:10px}
+.quiz p{margin:0 0 6px;font-size:.9rem}
+.opt{display:block;width:100%;text-align:left;border:1px solid #ddd;background:#fafafa;border-radius:8px;padding:8px 10px;margin:5px 0;font-family:Georgia,serif;font-size:.95rem;cursor:pointer}
+.opt.ok{background:#e3f4e6;border-color:#4a9b5a}
+.opt.ng{background:#fbe3e3;border-color:var(--red)}
+.result{font-size:.9rem;margin-top:4px}
+#score{position:sticky;top:0;background:#fbf6f5;padding:6px 0;font-size:.9rem;color:var(--muted)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1><small style="display:block;font-size:.8rem;opacity:.85">CHAPTER 2-21　強調構文を見抜く(3)</small>強調構文の頻出形 It is really B that ～</h1>
+<p>「It is ... that」で挟まれたBを見抜く練習。読む → 構文を見る → 和訳で確認。</p>
+</header>
+<main>
+<div class="mode">
+<button id="mRead" class="on">読んで確認</button>
+<button id="mQuiz">クイズ（Bはどれ？）</button>
+<button id="mAll">全部の構文を表示</button>
+</div>
+<div id="score" class="hide"></div>
+<div id="list"></div>
+</main>
+<script>
+const data=[
+{g:"見出し例文",tag:"really",pre:"",it:"It is really",b:"flushing the toilet",that:"that",rest:"accounts for the greatest percentage of household water consumption.",ja:"家庭の水道消費の割合で一番多くを占めるのは、実はトイレを流す水（トイレを流すこと）なのです。",note:"flush 水を流す／account for ～を占める",opts:["flushing the toilet","the greatest percentage","household water consumption"]},
+{g:"頻出形(2) but B を強調する",tag:"not A を前へ",pre:"Happiness does not depend on how much money you have. ",it:"It is",b:"how you use it",that:"that",rest:"matters.",ja:"お金をいくら持っているかで幸せが決まるわけではない。大切なのは、それをどう使うかだ。",note:"前で一般論を否定（not A）→ 強調構文で主張（B）。matter は「重要だ」。",opts:["how you use it","how much money you have","Happiness"]},
+{g:"頻出形(2) but B を強調する",tag:"not A を後ろへ",pre:"",it:"It is",b:"the questions we ask",that:"that",rest:"lead to real understanding.",mid:", not the answers we memorize, ",ja:"本当の理解につながるのは、暗記した答えではなく、自分が立てる問いだ。",note:"not A が B と that の間に割り込む形。カンマで挟まれた部分を外して読む。",opts:["the questions we ask","the answers we memorize","real understanding"]},
+{g:"頻出形(3) 限定・強調系",tag:"only",pre:"",it:"It is only",b:"through repeated failure",that:"that",rest:"scientists arrive at genuine discoveries.",ja:"科学者が本物の発見にたどり着くのは、繰り返し失敗を経てこそだ。",note:"Bが前置詞句。It is と that を外すと元の文が成り立つ → 強調構文。",opts:["through repeated failure","scientists","genuine discoveries"]},
+{g:"頻出形(3) 限定・強調系",tag:"the very",pre:"",it:"It is the very",b:"ability to doubt our own beliefs",that:"that",rest:"distinguishes science from superstition.",ja:"科学と迷信を分けるのは、まさに自分の信念を疑う力だ。",note:"distinguish A from B AとBを区別する",opts:["ability to doubt our own beliefs","science","superstition"]},
+{g:"頻出形(3) 限定・強調系",tag:"this",pre:"",it:"It is this",b:"gap between what people say and what they actually do",that:"that",rest:"makes surveys so unreliable.",ja:"アンケート調査があてにならないのは、まさにこの言うこととやることのずれのためだ。",note:"Bが長い。that の直前までがひとかたまり。",opts:["gap between what people say and what they actually do","what people say","surveys"]},
+{g:"頻出形(3) 限定・強調系",tag:"the B ...（後置修飾）",pre:"",it:"It is the",b:"habits we form in childhood",that:"that",rest:"shape the way we spend money as adults.",ja:"大人になってからのお金の使い方を形づくるのは、実は子どものころに身につけた習慣だ。",note:"habits (that) we form in childhood と関係詞が省略。本物の that は shape の前。",opts:["habits we form in childhood","the way we spend money","adults"]},
+{g:"頻出形(4) 強調の副詞系",tag:"actually",pre:"",it:"It is actually",b:"the small, everyday choices",that:"that",rest:"determine our long-term health.",ja:"長い目で見た健康を決めるのは、実際には日々の小さな選択だ。",note:"determine 決定する",opts:["the small, everyday choices","our long-term health","determine"]},
+{g:"頻出形(4) 強調の副詞系",tag:"indeed / in fact",pre:"",it:"It is indeed",b:"the rising cost of housing",that:"that",rest:"is driving young people out of big cities.",ja:"若者を大都市から追い出しているのは、実際には住居費の高騰だ。",note:"drive A out of B AをBから追い出す",opts:["the rising cost of housing","young people","big cities"]},
+{g:"頻出形(4) 強調の副詞系",tag:"precisely",pre:"",it:"It is precisely",b:"because language changes constantly",that:"that",rest:"dictionaries must be revised.",ja:"辞書を改訂し続けなければならないのは、まさに言葉が絶えず変化するからだ。",note:"Bが because 節。It is because ... that ～ は強調構文の定番。",opts:["because language changes constantly","dictionaries","must be revised"]},
+{g:"頻出形(4) 強調の副詞系",tag:"mainly",pre:"",it:"It is mainly",b:"elderly people living alone",that:"that",rest:"are at risk of heatstroke in summer.",ja:"夏に熱中症の危険が高いのは、主に一人暮らしの高齢者だ。",note:"be at risk of ～の危険がある／heatstroke 熱中症",opts:["elderly people living alone","heatstroke","summer"]}
+];
+const list=document.getElementById('list');let mode='read';let score={ok:0,done:0};
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1])}
+function render(){
+list.innerHTML='';score={ok:0,done:0};updateScore();let last='';
+data.forEach((d,i)=>{
+if(d.g!==last){const h=document.createElement('h2');h.textContent=d.g;list.appendChild(h);last=d.g}
+const c=document.createElement('div');c.className='card'+(mode==='all'?' show open-ja':'');
+const mid=d.mid||' ';
+c.innerHTML=`<span class="tag">${d.tag}</span>
+<div class="en">${d.pre}<span class="frame">${d.it}</span> <span class="focus">${d.b}</span>${mid}<span class="frame">${d.that}</span> ${d.rest}</div>
+<div class="ja">${d.ja}</div><div class="note">${d.note}</div>`;
+if(mode==='quiz'){
+const q=document.createElement('div');q.className='quiz';
+q.innerHTML='<p>強調されている B はどれ？</p>';
+shuffle(d.opts).forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+b.onclick=()=>{if(q.dataset.done)return;q.dataset.done=1;score.done++;
+const ok=o===d.opts[0];if(ok)score.ok++;b.classList.add(ok?'ok':'ng');
+q.querySelectorAll('.opt').forEach(x=>{if(x.textContent===d.opts[0])x.classList.add('ok')});
+c.classList.add('show','open-ja');const r=document.createElement('div');r.className='result';
+r.textContent=ok?'正解！':'正解は「'+d.opts[0]+'」';q.appendChild(r);updateScore()};q.appendChild(b)});
+c.appendChild(q);
+}else if(mode==='read'){
+const bt=document.createElement('div');bt.className='btns';
+const b1=document.createElement('button');b1.textContent='構文を見る';b1.onclick=()=>c.classList.toggle('show');
+const b2=document.createElement('button');b2.textContent='和訳';b2.onclick=()=>c.classList.toggle('open-ja');
+const b3=document.createElement('button');b3.textContent='🔊 音読';b3.onclick=()=>{const u=new SpeechSynthesisUtterance(c.querySelector('.en').textContent);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)};
+bt.append(b1,b2,b3);c.appendChild(bt);
+}
+list.appendChild(c)})}
+function updateScore(){const s=document.getElementById('score');s.classList.toggle('hide',mode!=='quiz');s.textContent=`スコア ${score.ok} / ${score.done}（全${data.length}問）`}
+function setMode(m,id){mode=m;document.querySelectorAll('.mode button').forEach(b=>b.classList.remove('on'));document.getElementById(id).classList.add('on');render()}
+mRead.onclick=()=>setMode('read','mRead');mQuiz.onclick=()=>setMode('quiz','mQuiz');mAll.onclick=()=>setMode('all','mAll');
+render();
+</script>
+</body>
+</html>

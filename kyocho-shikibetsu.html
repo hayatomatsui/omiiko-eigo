@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 22 強調構文か、仮主語構文か｜It is ～ that ... の識別</title>
+<meta name="claude:search" content="It is と that の文が強調構文か仮主語構文かを見分ける英文法クイズ。挟まれた語の品詞と that 以下が完全文かどうかで判断し、答えると解説と和訳が出る。">
+<style>
+:root{--red:#d9555c;--pink:#f6e6e4;--blue:#3d6fb6;--ink:#222;--muted:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#fbf6f5;color:var(--ink);line-height:1.7}
+header{background:var(--red);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:1.15rem}
+header p{margin:4px 0 0;font-size:.85rem;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:16px}
+details{background:#fff;border:2px solid #555;border-radius:8px;padding:10px 14px;margin-bottom:14px}
+summary{font-weight:bold;cursor:pointer}
+details ul{padding-left:1.2em;margin:6px 0}
+details li{margin:3px 0;font-size:.92rem}
+.k{display:inline-block;border:1px solid #333;padding:0 4px;font-size:.85rem}
+.bar{position:sticky;top:0;background:#fbf6f5;padding:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;z-index:2}
+.bar button{border:1px solid var(--red);background:#fff;color:var(--red);border-radius:20px;padding:5px 12px;font-size:.85rem;cursor:pointer}
+#score{font-size:.9rem;color:var(--muted)}
+.card{background:#fff;border:1px solid #ecd2cf;border-radius:10px;padding:14px;margin:12px 0}
+.no{font-size:.8rem;color:var(--muted)}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.1rem;margin:4px 0}
+.done .it,.done .th{background:#555;color:#fff;border-radius:3px;padding:0 3px}
+.done .slot{border-bottom:3px solid var(--red)}
+.done .rest{border-bottom:2px dotted var(--blue)}
+.choices{display:flex;gap:8px;margin-top:10px}
+.choices button{flex:1;padding:10px;border-radius:8px;border:1px solid #ccc;background:#fafafa;font-size:.95rem;cursor:pointer}
+.choices button.ok{background:#e3f4e6;border-color:#4a9b5a;font-weight:bold}
+.choices button.ng{background:#fbe3e3;border-color:var(--red)}
+.exp{display:none;margin-top:10px;background:var(--pink);border-radius:8px;padding:10px 12px;font-size:.92rem}
+.done .exp{display:block}
+.verdict{font-weight:bold}
+.pos{display:inline-block;border:1px solid #333;background:#fff;padding:0 6px;margin-right:4px;font-size:.85rem}
+.ja{margin-top:6px}
+.legend{font-size:.8rem;color:var(--muted);margin:2px 0 0}
+</style>
+</head>
+<body>
+<header>
+<h1><small style="display:block;font-size:.8rem;opacity:.85">CHAPTER 2-22　強調構文を見抜く(4)</small>It is ～ that ... は強調構文か、仮主語構文か</h1>
+<p>It is と that に挟まれた語の「品詞」と、that 以下が完全文かどうかで見抜く練習。</p>
+</header>
+<main>
+<details open>
+<summary>識別のルール（タップで開閉）</summary>
+<ul>
+<li><b>即断できる：</b>It is <span class="k">副詞</span> that ／ It is <span class="k">代名詞</span> that(who) → <b>強調構文</b></li>
+<li><b>即断できる：</b>It is <span class="k">形容詞</span> that ／ It is <span class="k">p.p.</span> that → <b>仮主語構文</b></li>
+<li><b>名詞のとき：</b>that 以下が<b>完全文</b> → 仮主語構文／that 以下が<b>不完全文</b>（主語や目的語が欠けている）→ 強調構文</li>
+<li>副詞には副詞句・副詞節（because ～, when ～, in Kyoto など）も入る。</li>
+</ul>
+</details>
+<div class="bar"><span id="score"></span><span><button id="shuffle">順番を混ぜる</button> <button id="reset">最初から</button></span></div>
+<p class="legend">答えると、<u style="text-decoration-color:#d9555c">赤線＝挟まれた語</u>、青の点線＝that 以下 が表示されます。</p>
+<div id="list"></div>
+</main>
+<script>
+const E="強調構文",K="仮主語構文";
+const data=[
+{it:"It is",slot:"because she was so disciplined in her studying",rest:"she was able to pass the medical school entrance exam.",ans:E,pos:"副詞節",why:"because ～ は副詞節。副詞が挟まれたら強調構文。直後の that は so ～ that ではない。",ja:"彼女が医学部の入試に合格できたのは、彼女がかなりの自制心をもって勉強したからだ。"},
+{it:"It is",slot:"clear",rest:"the plan will cost more than expected.",ans:K,pos:"形容詞",why:"形容詞 clear が挟まれている → 仮主語構文。It = that 以下。",ja:"その計画が予想以上に費用がかかるのは明らかだ。"},
+{it:"It was",slot:"in Kyoto",rest:"my grandparents first met.",ans:E,pos:"副詞句",why:"in Kyoto は場所を表す副詞句 → 強調構文。It was と that を外すと My grandparents first met in Kyoto. が成り立つ。",ja:"祖父母が初めて出会ったのは京都だった。"},
+{it:"It is",slot:"said",rest:"the castle was built in the sixteenth century.",ans:K,pos:"p.p.",why:"過去分詞 said → 仮主語構文。It is said that ～「～と言われている」。",ja:"その城は16世紀に建てられたと言われている。"},
+{it:"It is",slot:"the absence of wisdom",rest:"ruined Ancient Rome.",ans:E,pos:"名詞",why:"名詞なので that 以下を見る。ruined の主語が欠けている不完全文 → 強調構文。",ja:"古代ローマを没落させたのは、知恵の欠如だった。"},
+{it:"It is",slot:"a pity",rest:"you cannot come to the party.",ans:K,pos:"名詞",why:"名詞なので that 以下を見る。you cannot come to the party は欠けのない完全文 → 仮主語構文。",ja:"あなたがパーティーに来られないのは残念だ。"},
+{it:"It was",slot:"she",rest:"first noticed the error in the data.",ans:E,pos:"代名詞",why:"代名詞 she は関係詞の先行詞にならない → 強調構文。",ja:"データの誤りに最初に気づいたのは彼女だった。"},
+{it:"It is",slot:"essential",rest:"every student understand the safety rules.",ans:K,pos:"形容詞",why:"形容詞 essential → 仮主語構文。that 節の動詞が原形（understand）になる仮定法現在にも注意。",ja:"生徒全員が安全規則を理解していることが不可欠だ。"},
+{it:"It was",slot:"the second chapter",rest:"the teacher asked us to read again.",ans:E,pos:"名詞",why:"名詞なので that 以下を見る。read の目的語が欠けている不完全文 → 強調構文。",ja:"先生がもう一度読むように言ったのは、第2章だった。"},
+{it:"It is",slot:"a well-known fact",rest:"sleep affects memory.",ans:K,pos:"名詞",why:"名詞なので that 以下を見る。sleep affects memory は完全文 → 仮主語構文。",ja:"睡眠が記憶に影響することはよく知られた事実だ。"},
+{it:"It was",slot:"not until he lost his job",rest:"he realized the value of steady work.",ans:E,pos:"副詞句",why:"not until ～ は副詞句（節）→ 強調構文。It is not until A that B「Aして初めてBする」は頻出。",ja:"彼が安定した仕事のありがたさに気づいたのは、職を失ってからだった。"},
+{it:"It was",slot:"reported",rest:"the train had been delayed by heavy snow.",ans:K,pos:"p.p.",why:"過去分詞 reported → 仮主語構文。",ja:"列車が大雪で遅れていると報じられた。"},
+{it:"It is",slot:"you",rest:"should tell Ms. Lao about this, not me.",that:"who",ans:E,pos:"代名詞",why:"代名詞 you → 強調構文。人を強調するときは that の代わりに who もよく使う。not me との対比もヒント。",ja:"私じゃなくて、あなたがこのことをラオ先生に報告すべきです。"},
+{it:"It is",slot:"no wonder",rest:"he passed the exam after studying so hard.",ans:K,pos:"名詞",why:"名詞なので that 以下を見る。he passed the exam ... は完全文 → 仮主語構文。It is no wonder that ～「～は当然だ」。",ja:"あれほど勉強したのだから、彼が試験に合格したのは当然だ。"},
+{it:"It is",slot:"when we are tired",rest:"we make the most mistakes.",ans:E,pos:"副詞節",why:"when ～ は時を表す副詞節 → 強調構文。",ja:"私たちが一番ミスをするのは、疲れているときだ。"},
+{it:"It was",slot:"obvious",rest:"nobody had read the instructions.",ans:K,pos:"形容詞",why:"形容詞 obvious → 仮主語構文。",ja:"誰も説明書を読んでいなかったのは明らかだった。"},
+{it:"It is",slot:"the way you speak, not what you say,",rest:"people remember.",ans:E,pos:"名詞",why:"名詞なので that 以下を見る。remember の目的語が欠けている不完全文 → 強調構文。not A の割り込みもヒント。",ja:"人々が覚えているのは、あなたが何を言うかではなく、どう話すかだ。"},
+{it:"It is",slot:"a shame",rest:"so many young people give up on their dreams.",ans:K,pos:"名詞",why:"名詞なので that 以下を見る。so many young people give up on their dreams は完全文 → 仮主語構文。",ja:"これほど多くの若者が夢をあきらめてしまうのは残念なことだ。"}
+];
+let order=data.map((_,i)=>i),score={ok:0,done:0};
+const list=document.getElementById('list');
+function upd(){document.getElementById('score').textContent=`正解 ${score.ok} / ${score.done}（全${data.length}問）`}
+function render(){
+list.innerHTML='';score={ok:0,done:0};upd();
+order.forEach((idx,n)=>{const d=data[idx];
+const c=document.createElement('div');c.className='card';
+c.innerHTML=`<div class="no">Q${n+1}</div>
+<div class="en"><span class="it">${d.it}</span> <span class="slot">${d.slot}</span> <span class="th">${d.that||"that"}</span> <span class="rest">${d.rest}</span></div>
+<div class="choices"><button data-a="${E}">強調構文</button><button data-a="${K}">仮主語構文</button></div>
+<div class="exp"><div class="verdict"></div><div><span class="pos">${d.pos}</span>${d.why}</div><div class="ja">${d.ja}</div>
+<button class="say" style="margin-top:6px;border:1px solid #d9555c;background:#fff;color:#d9555c;border-radius:16px;padding:3px 10px;cursor:pointer">🔊 音読</button></div>`;
+c.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>{
+if(c.classList.contains('done'))return;
+const ok=b.dataset.a===d.ans;score.done++;if(ok)score.ok++;upd();
+b.classList.add(ok?'ok':'ng');
+c.querySelectorAll('.choices button').forEach(x=>{if(x.dataset.a===d.ans)x.classList.add('ok')});
+c.querySelector('.verdict').textContent=(ok?'正解！ ':'残念… ')+'答えは「'+d.ans+'」';
+c.classList.add('done')});
+c.querySelector('.say').onclick=()=>{const u=new SpeechSynthesisUtterance(c.querySelector('.en').textContent);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)};
+list.appendChild(c)})}
+document.getElementById('shuffle').onclick=()=>{order=order.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);render();scrollTo(0,0)};
+document.getElementById('reset').onclick=()=>{order=data.map((_,i)=>i);render();scrollTo(0,0)};
+render();
+</script>
+</body>
+</html>

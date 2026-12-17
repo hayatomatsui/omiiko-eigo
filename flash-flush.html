@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 21 補助教材 flash と flush</title>
+<meta name="claude:search" content="a と u の一字で意味が変わる flash と flush を覚える英単語教材。意味と発音、覚え方、例文を確認し、空所に入る語を選ぶクイズで練習できる。">
+<style>
+:root{--red:#d9555c;--pink:#f6e6e4;--gold:#e0a400;--blue:#2f6fb5;--ink:#222;--muted:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#fbf6f5;color:var(--ink);line-height:1.7}
+header{background:var(--red);color:#fff;padding:18px 16px}
+header small{display:block;font-size:.8rem;opacity:.85}
+header h1{margin:0;font-size:1.2rem}
+header p{margin:4px 0 0;font-size:.85rem;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.w{background:#fff;border-radius:12px;padding:14px;border:2px solid}
+.w.a{border-color:var(--gold)}.w.u{border-color:var(--blue)}
+.w h2{margin:0;font-family:Georgia,serif;font-size:1.8rem}
+.w h2 b{font-size:2.2rem}
+.a h2 b{color:var(--gold)}.u h2 b{color:var(--blue)}
+.ipa{color:var(--muted);font-size:.9rem}
+.w ul{padding-left:1.1em;margin:6px 0;font-size:.92rem}
+.say{border:1px solid currentColor;background:#fff;border-radius:16px;padding:3px 10px;cursor:pointer;font-size:.85rem}
+.a .say{color:#a07400}.u .say{color:var(--blue)}
+.tip{background:#fff;border:1px solid #ecd2cf;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:.93rem}
+.tip h3{margin:0 0 6px;font-size:1rem;color:var(--red)}
+.ex{font-family:Georgia,serif}
+h2.sec{font-size:1rem;color:var(--red);border-left:5px solid var(--red);padding-left:8px;margin:22px 0 8px}
+.bar{position:sticky;top:0;background:#fbf6f5;padding:8px 0;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.bar button{border:1px solid var(--red);background:#fff;color:var(--red);border-radius:20px;padding:5px 12px;cursor:pointer}
+.q{background:#fff;border:1px solid #ecd2cf;border-radius:10px;padding:12px 14px;margin:10px 0}
+.q .s{font-family:Georgia,serif;font-size:1.05rem}
+.blank{display:inline-block;min-width:5.5em;border-bottom:2px solid #999;text-align:center}
+.ch{display:flex;gap:8px;margin-top:8px}
+.ch button{flex:1;padding:10px;border-radius:8px;border:1px solid #ccc;background:#fafafa;font-family:Georgia,serif;font-size:1rem;cursor:pointer}
+.ch button.ok{background:#e3f4e6;border-color:#4a9b5a;font-weight:bold}
+.ch button.ng{background:#fbe3e3;border-color:var(--red)}
+.exp{display:none;margin-top:8px;font-size:.9rem;background:var(--pink);border-radius:8px;padding:8px 10px}
+.done .exp{display:block}
+@media(max-width:520px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<small>CHAPTER 2-21 補助教材</small>
+<h1>flAsh と flUsh　a と u で意味が変わる</h1>
+<p>見出し例文 It is really flushing the toilet that ... の flush をしっかり覚えよう。</p>
+</header>
+<main>
+<div class="pair">
+<div class="w a"><h2>fl<b>a</b>sh</h2><div class="ipa">/flǽʃ/ 「ア」と「エ」の間</div>
+<ul><li>ぱっと光る、ひらめく</li><li>（名）閃光、カメラのフラッシュ</li><li>in a flash 一瞬で</li></ul>
+<button class="say" data-t="flash">🔊 発音</button></div>
+<div class="w u"><h2>fl<b>u</b>sh</h2><div class="ipa">/flʌ́ʃ/ 短く「ア」（口はあまり開けない）</div>
+<ul><li>〈トイレの水が〉流れる、水を流す</li><li>〈顔が〉赤くなる（flush with ～）</li><li>flush the toilet トイレを流す</li></ul>
+<button class="say" data-t="flush">🔊 発音</button></div>
+</div>
+
+<div class="tip"><h3>覚え方</h3>
+・トイレの排水管は <b>U字管</b> → 水を流すのは fl<b>u</b>sh<br>
+・「赤面する」の bl<b>u</b>sh にも u → 赤くなるのも fl<b>u</b>sh<br>
+・カメラの「フラッシュ」はカタカナのまま flash（<b>a</b>）
+</div>
+
+<h2 class="sec">例文で確認</h2>
+<div id="ex"></div>
+
+<h2 class="sec">クイズ：空所に入るのはどっち？</h2>
+<div class="bar"><span id="score"></span><button id="again">混ぜてもう一度</button></div>
+<div id="quiz"></div>
+
+<h2 class="sec">ほかの a / u のペア</h2>
+<div id="pairs"></div>
+</main>
+<script>
+{
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+document.querySelectorAll('.say').forEach(b=>b.onclick=()=>say(b.dataset.t));
+const ex=[
+["It is really flushing the toilet that accounts for the greatest percentage of household water consumption.","家庭の水道消費で一番多いのは、実はトイレを流す水だ。","flush"],
+["Don't forget to flush the toilet.","トイレの水を流すのを忘れないで。","flush"],
+["She flushed with embarrassment when everyone looked at her.","みんなに見られて、彼女は恥ずかしさで赤くなった。","flush"],
+["Lightning flashed across the night sky.","夜空に稲妻が光った。","flash"],
+["The answer flashed into my mind.","答えがぱっと頭にひらめいた。","flash"],
+["Please don't use a flash in the museum.","美術館ではフラッシュを使わないでください。","flash"]];
+document.getElementById('ex').innerHTML=ex.map((e,i)=>`<div class="q"><div class="ex">${e[0]}</div><div style="font-size:.9rem;color:#555">${e[1]}</div><button class="say" style="color:${e[2]=='flash'?'#a07400':'#2f6fb5'};margin-top:4px" data-i="${i}">🔊 音読</button></div>`).join('');
+document.querySelectorAll('#ex .say').forEach(b=>b.onclick=()=>say(ex[b.dataset.i][0]));
+const qs=[
+["Don't forget to ___ the toilet after you use it.","flush","flush the toilet トイレを流す"],
+["The camera ___ went off, and everyone blinked.","flash","カメラのフラッシュ（閃光）"],
+["His face ___ed red with anger.","flush","顔が赤くなる → flush"],
+["The lights ___ed on and off during the storm.","flash","光が点いたり消えたり → flash"],
+["The toilet doesn't ___ well. Can you check it?","flush","トイレの水がよく流れない"],
+["He finished his homework in a ___.","flash","in a flash 一瞬で"],
+["She ___ed with embarrassment when she made a mistake.","flush","恥ずかしさで赤くなる"],
+["A brilliant idea ___ed through my mind.","flash","考えがぱっとひらめく"]];
+let score;
+function quiz(){
+score={ok:0,n:0};upd();
+const order=qs.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+const box=document.getElementById('quiz');box.innerHTML='';
+order.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+d.innerHTML=`<div style="font-size:.8rem;color:#666">Q${i+1}</div><div class="s">${q[0].replace('___','<span class="blank">?</span>')}</div>
+<div class="ch"><button data-w="flash">flash</button><button data-w="flush">flush</button></div><div class="exp"></div>`;
+d.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{if(d.classList.contains('done'))return;
+const ok=b.dataset.w===q[1];score.n++;if(ok)score.ok++;upd();b.classList.add(ok?'ok':'ng');
+d.querySelectorAll('.ch button').forEach(x=>{if(x.dataset.w===q[1])x.classList.add('ok')});
+d.querySelector('.blank').textContent=q[1]+(q[0].includes('___ed')?'ed':'');
+d.querySelector('.exp').textContent=(ok?'正解！ ':'答えは '+q[1]+'。 ')+q[2];d.classList.add('done');
+say(q[0].replace('___',q[1]))});
+box.appendChild(d)})}
+function upd(){document.getElementById('score').textContent=`正解 ${score.ok} / ${score.n}（全${qs.length}問）`}
+document.getElementById('again').onclick=quiz;quiz();
+const pairs=[["crash","ぶつかる、墜落する","crush","押しつぶす"],["match","試合、マッチ","much","たくさん"],["cat","ネコ","cut","切る"],["bag","かばん","bug","虫"],["hat","帽子","hut","小屋"]];
+document.getElementById('pairs').innerHTML=pairs.map((p,i)=>`<div class="q" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><b style="font-family:Georgia,serif">${p[0]}</b> ${p[1]} <button class="say" style="color:#a07400" data-t="${p[0]}">🔊</button></span><span><b style="font-family:Georgia,serif">${p[2]}</b> ${p[3]} <button class="say" style="color:#2f6fb5" data-t="${p[2]}">🔊</button></span></div>`).join('');
+document.querySelectorAll('#pairs .say').forEach(b=>b.onclick=()=>say(b.dataset.t));
+}
+</script>
+</body>
+</html>

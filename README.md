@@ -13,6 +13,9 @@ GitHub Pages で公開しています（Settings → Pages / Branch: `main` / Fo
 | [`food-on-the-rails.html`](food-on-the-rails.html) | Jeri Quinzio, *Food on the Rails* (2014) | 英語長文精読ノート「イギリスの鉄道と『駅の軽食堂』」。約840語／語彙109項目／全訳／設問6問（自動採点）／構文メモ16点／文体・語法の難所 |
 | [`be-up-to.html`](be-up-to.html) | The Boy Who Harnessed the Wind (Lesson 12) | 英文法ノート「be up to・now・否定＋比較」。5タブ構成／例文／確認テスト |
 | [`futeishi-kihon.html`](futeishi-kihon.html) | オリジナル | 英文法「不定詞の正体を見破れ！」。問題を解きながら三用法のルールを発見する体験型／全6ステージ／ヒントつき自動採点／マイルールノート |
+| [`kyocho-koubun.html`](kyocho-koubun.html) | Chapter 21 | 強調構文 It is really B that ～ 練習ノート。挟まれたBを見抜く／クイズ／和訳 |
+| [`flash-flush.html`](flash-flush.html) | Chapter 21 補助教材 | flash と flush の区別。覚え方／例文／空所補充クイズ |
+| [`kyocho-shikibetsu.html`](kyocho-shikibetsu.html) | Chapter 22 | 強調構文か仮主語構文かの識別。品詞と完全文・不完全文で判定する2択練習 |
 
 ## 構成ルール
 

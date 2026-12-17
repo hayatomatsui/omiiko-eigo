@@ -16,6 +16,7 @@ GitHub Pages で公開しています（Settings → Pages / Branch: `main` / Fo
 | [`kyocho-koubun.html`](kyocho-koubun.html) | Chapter 21 | 強調構文 It is really B that ～ 練習ノート。挟まれたBを見抜く／クイズ／和訳 |
 | [`flash-flush.html`](flash-flush.html) | Chapter 21 補助教材 | flash と flush の区別。覚え方／例文／空所補充クイズ |
 | [`kyocho-shikibetsu.html`](kyocho-shikibetsu.html) | Chapter 22 | 強調構文か仮主語構文かの識別。品詞と完全文・不完全文で判定する2択練習 |
+| [`hissu-eibun-100-hiwari.html`](hissu-eibun-100-hiwari.html) | 『英語長文 必修英文100』 | 共通テストまでの日割り表。条件を変えて作り直し／A4印刷 |
 
 ## 構成ルール
 

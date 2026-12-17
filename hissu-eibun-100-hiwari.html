@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>必修英文100 日割り表｜学習塾omiiko</title>
+<meta name="claude:search" content="英語長文の例文集を共通テストまでの日ごとに割り振った学習計画表。例文を進める日、週末の復習、授業で訳す問題が一覧の表になっている。条件を変えて表を作り直せる。">
+<style>
+  :root { --ink:#1f2328; --sub:#57606a; --line:#d0d7de; --study:#ffffff; --review:#eef6ff; --off:#f3f3f3; --final:#fff6e5; --exam:#ffe3e3; --lesson:#2f6f3e; }
+  * { box-sizing:border-box; }
+  body { font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; color:var(--ink); margin:0; padding:24px; background:#fafafa; }
+  .page { max-width:820px; margin:0 auto; background:#fff; padding:28px 32px; border:1px solid var(--line); border-radius:8px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .lead { color:var(--sub); font-size:13px; margin:0 0 14px; }
+  .summary { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 14px; }
+  .pill { border:1px solid var(--line); border-radius:6px; padding:6px 10px; font-size:13px; }
+  .pill b { font-size:15px; }
+  .warn { color:#b42318; font-weight:bold; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { border:1px solid var(--line); padding:4px 6px; vertical-align:middle; }
+  th { background:#f6f8fa; font-weight:bold; text-align:center; }
+  td.date { white-space:nowrap; text-align:right; width:62px; }
+  td.dow { text-align:center; width:28px; }
+  td.nums { white-space:nowrap; width:92px; text-align:center; font-weight:bold; }
+  td.lesson { width:210px; }
+  td.chk { width:34px; text-align:center; font-size:15px; color:#999; }
+  tr.study td { background:var(--study); }
+  tr.review td { background:var(--review); }
+  tr.off td { background:var(--off); color:var(--sub); }
+  tr.final td { background:var(--final); }
+  tr.exam td { background:var(--exam); font-weight:bold; }
+  tr.weekstart td { border-top:2px solid #8c959f; }
+  .sun { color:#c62828; } .sat { color:#1565c0; }
+  .lesson-tag { display:inline-block; background:var(--lesson); color:#fff; border-radius:4px; padding:0 5px; font-size:11px; margin-right:4px; }
+  .note { color:#b45309; font-size:11px; }
+  .legend { font-size:11.5px; color:var(--sub); margin:10px 0 0; line-height:1.7; }
+  .legend span { display:inline-block; width:12px; height:12px; border:1px solid var(--line); vertical-align:-2px; margin-right:3px; }
+  details.settings { margin:0 0 16px; border:1px dashed var(--line); border-radius:6px; padding:8px 12px; font-size:13px; }
+  details.settings summary { cursor:pointer; font-weight:bold; }
+  .grid { display:grid; grid-template-columns:180px 1fr; gap:8px 12px; margin-top:10px; align-items:center; }
+  .grid input, .grid select { font:inherit; padding:3px 6px; }
+  .grid input[type=text] { width:100%; }
+  .hint { color:var(--sub); font-size:11.5px; grid-column:2; margin-top:-4px; }
+  button { font:inherit; padding:5px 14px; margin-top:10px; cursor:pointer; }
+  footer { font-size:11px; color:var(--sub); margin-top:12px; }
+  @media print {
+    @page { size:A4 portrait; margin:10mm; }
+    body { background:#fff; padding:0; }
+    .page { border:none; padding:0; max-width:none; }
+    .no-print { display:none !important; }
+    table { font-size:10.5px; }
+    th, td { padding:2.5px 5px; }
+    tr, td { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    h1 { font-size:17px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>『英語長文 必修英文100』日割り表</h1>
+  <p class="lead">共通テスト本番まで。平日に例文を進め、週末に1日その週の復習、もう1日はお休み。授業（火・木 19:00）では、前の授業から進めた例文のうち2問を日本語に訳します。</p>
+
+  <div class="summary" id="summary"></div>
+
+  <details class="settings no-print">
+    <summary>条件を変える（印刷には出ません）</summary>
+    <div class="grid">
+      <label for="start">始める日</label><input type="date" id="start">
+      <label for="perDay">平日1日あたりの例文数</label>
+      <select id="perDay"><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      <label for="reviewDow">週末の復習日</label>
+      <select id="reviewDow"><option value="6">土曜（日曜は休み）</option><option value="0">日曜（土曜は休み）</option></select>
+      <label for="offDays">年末年始などの休み</label><input type="text" id="offDays">
+      <div class="hint">YYYY-MM-DD をカンマ区切りで。休みの日は例文も復習もしません。</div>
+      <label for="exam">共通テスト初日</label><input type="date" id="exam">
+      <label for="lessons">授業日（火・木）</label><input type="text" id="lessons">
+      <div class="hint">授業の予定から入れています。</div>
+    </div>
+    <button id="apply">表を作り直す</button>
+    <button id="reset">最初の条件に戻す</button>
+    <button onclick="window.print()">印刷する</button>
+  </details>
+
+  <table>
+    <thead><tr><th>日付</th><th>曜</th><th>やること</th><th>例文</th><th>授業（19:00）で訳す2問</th><th>✓</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <p class="legend">
+    <span style="background:var(--study)"></span>例文を進める日
+    <span style="background:var(--review)"></span>週末の復習
+    <span style="background:var(--final)"></span>本番前の総復習
+    <span style="background:var(--off)"></span>お休み
+    <span style="background:var(--exam)"></span>本番
+  </p>
+  <footer>学習塾omiiko　作成日 2026年12月10日　※共通テストは2027年1月16日（土）・17日（日）。</footer>
+</div>
+
+<script>
+const DEFAULTS = {
+  start: "2026-12-10",
+  perDay: 5,
+  reviewDow: 6,
+  offDays: "2026-12-31,2027-01-01,2027-01-02",
+  exam: "2027-01-16",
+  lessons: "2026-12-10,2026-12-15,2026-12-17,2026-12-22,2026-12-24,2026-12-29,2026-12-31,2027-01-05,2027-01-07,2027-01-12,2027-01-14"
+};
+const TOTAL = 100;
+const DOW = ["日","月","火","水","木","金","土"];
+
+function parseD(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
+function key(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function md(d){ return (d.getMonth()+1)+"/"+d.getDate(); }
+function rng(a,b){ return a===b ? "No."+a : a+"〜"+b; }
+function list(s){ return s.split(/[,\s、]+/).map(x=>x.trim()).filter(Boolean); }
+
+function pickTwo(a,b){
+  const len=b-a+1;
+  if(len<=1) return [a];
+  if(len===2) return [a,b];
+  const p=a+Math.floor(len/3), q=a+Math.floor(2*len/3);
+  return p===q ? [p,Math.min(b,q+1)] : [p,q];
+}
+
+function build(cfg){
+  const start=parseD(cfg.start), exam=parseD(cfg.exam);
+  const off=new Set(list(cfg.offDays)), lessons=new Set(list(cfg.lessons));
+  const perDay=Number(cfg.perDay), revDow=Number(cfg.reviewDow);
+  const otherWeekend = revDow===6 ? 0 : 6;
+  const days=[];
+  let next=1, pendingFrom=null, pendingTo=null, finishDate=null, lastWeeklyReview=null;
+
+  // 1) 例文を進める日と週末の復習
+  for(let d=new Date(start); d<exam; d=addDays(d,1)){
+    const k=key(d), dow=d.getDay(), isOff=off.has(k), weekend=(dow===0||dow===6);
+    const day={d,k,dow,type:"off",text:"お休み",nums:"",from:null,to:null};
+    if(isOff){
+      day.text = next<=TOTAL||pendingFrom ? "お休み（年末年始）" : "お休み";
+    } else if(!weekend && next<=TOTAL){
+      const to=Math.min(TOTAL,next+perDay-1);
+      day.type="study"; day.text="例文を進める"; day.nums=rng(next,to); day.from=next; day.to=to;
+      if(pendingFrom===null) pendingFrom=next;
+      pendingTo=to; next=to+1;
+      if(next>TOTAL) finishDate=d;
+    } else if(weekend && pendingFrom!==null){
+      // 復習日。指定の曜日、またはその日が休みで復習が残っているときはもう一方の週末日
+      const isRevDay = dow===revDow;
+      const prevKey = key(addDays(d, dow===0 ? -1 : 1));
+      const fallback = dow===otherWeekend && (dow===0 ? off.has(prevKey) : false);
+      if(isRevDay || fallback){
+        day.type="review"; day.text="今週の例文を復習"; day.nums=rng(pendingFrom,pendingTo);
+        pendingFrom=null; pendingTo=null; lastWeeklyReview=d;
+      }
+    }
+    days.push(day);
+  }
+
+  // 2) 100例文と最後の週末復習が終わった後は、本番前の総復習
+  if(finishDate){
+    const doneAll = days.findIndex(x=>x.type==="review" && x.d>=finishDate);
+    const startIdx = doneAll>=0 ? doneAll+1 : days.findIndex(x=>x.d>finishDate);
+    const finals = startIdx<0 ? [] : days.slice(startIdx).filter(x=>!off.has(x.k) && x.type!=="study" && x.type!=="review");
+    if(finals.length>0){
+      const last = finals[finals.length-1];
+      last.type="final"; last.text="本番前日：気になった例文だけ軽く確認、早めに休む"; last.nums="";
+      const rest = finals.slice(0,-1);
+      if(rest.length>=2){
+        const chunks = rest.length-1;
+        const size = Math.ceil(TOTAL/chunks);
+        rest.forEach((x,i)=>{
+          x.type="final";
+          if(i<chunks){ const a=i*size+1, b=Math.min(TOTAL,(i+1)*size); x.text="総復習（音読しながら訳を確認）"; x.nums=rng(a,b); x.from=a; x.to=b; }
+          else { x.text="総復習：つまずいた例文だけをもう一度"; x.nums="印の例文"; }
+        });
+      } else if(rest.length===1){
+        rest[0].type="final"; rest[0].text="総復習（全100例文をざっと音読）"; rest[0].nums=rng(1,TOTAL);
+      }
+    }
+  }
+
+  // 3) 授業で訳す2問
+  let testedUpTo=0;
+  days.forEach(x=>{
+    if(!lessons.has(x.k)) return;
+    // 授業日までに終えた例文（当日分は含めない）
+    let doneBefore=0;
+    days.forEach(y=>{ if(y.d<x.d && y.type==="study") doneBefore=Math.max(doneBefore,y.to); });
+    let s;
+    if(doneBefore>testedUpTo){
+      const pk=pickTwo(testedUpTo+1,doneBefore);
+      s="No."+pk.join("・No.")+"<br><span class='note'>（"+rng(testedUpTo+1,doneBefore)+"から）</span>";
+      testedUpTo=doneBefore;
+    } else if(doneBefore===0){
+      s="初回：本の使い方と進め方を確認";
+    } else if(x.type==="final"){
+      s="総復習の範囲から先生が2問";
+    } else {
+      s="前回までの範囲から先生が2問";
+    }
+    if(off.has(x.k)) s+="<br><span class='note'>カレンダーに授業あり。休み期間のため実施するか確認</span>";
+    x.lesson="<span class='lesson-tag'>授業</span>"+s;
+  });
+
+  // 4) 本番
+  days.push({d:exam,k:key(exam),dow:exam.getDay(),type:"exam",text:"共通テスト本番（1日目）",nums:""});
+  const ex2=addDays(exam,1);
+  days.push({d:ex2,k:key(ex2),dow:ex2.getDay(),type:"exam",text:"共通テスト本番（2日目）",nums:""});
+
+  return {days,finishDate,lastWeeklyReview,exam,perDay};
+}
+
+function render(cfg){
+  const r=build(cfg);
+  const tb=document.getElementById("rows"); tb.innerHTML="";
+  r.days.forEach((x,i)=>{
+    const tr=document.createElement("tr");
+    tr.className=x.type+(x.dow===1&&i>0?" weekstart":"");
+    const dc = x.dow===0?"sun":(x.dow===6?"sat":"");
+    tr.innerHTML=`<td class="date">${md(x.d)}</td><td class="dow ${dc}">${DOW[x.dow]}</td><td>${x.text}</td><td class="nums">${x.nums||""}</td><td class="lesson">${x.lesson||""}</td><td class="chk">${x.type==="off"||x.type==="exam"?"":"□"}</td>`;
+    tb.appendChild(tr);
+  });
+  const finals=r.days.filter(x=>x.type==="final").length;
+  const sum=document.getElementById("summary");
+  if(r.finishDate){
+    sum.innerHTML=`<div class="pill">100例文が終わる日 <b>${md(r.finishDate)}（${DOW[r.finishDate.getDay()]}）</b></div>
+      <div class="pill">本番前の総復習 <b>${finals}日</b></div>
+      <div class="pill">平日 <b>${r.perDay}例文</b>／日</div>
+      ${finals<3?'<div class="pill warn">本番前の総復習がほとんど取れません</div>':''}
+      <div class="pill">本番 <b>${md(r.exam)}（${DOW[r.exam.getDay()]}）・${md(addDays(r.exam,1))}（${DOW[addDays(r.exam,1).getDay()]}）</b></div>`;
+  } else {
+    const done=Math.max(0,...r.days.filter(x=>x.type==="study").map(x=>x.to));
+    sum.innerHTML=`<div class="pill warn">この条件では本番までに${done}例文で終わります。1日の例文数を増やすか、休みを減らしてください。</div>`;
+  }
+}
+
+function readForm(){
+  return {start:start.value, perDay:perDay.value, reviewDow:reviewDow.value, offDays:offDays.value, exam:exam.value, lessons:lessons.value};
+}
+function fill(cfg){
+  start.value=cfg.start; perDay.value=String(cfg.perDay); reviewDow.value=String(cfg.reviewDow);
+  offDays.value=cfg.offDays; exam.value=cfg.exam; lessons.value=cfg.lessons;
+}
+const start=document.getElementById("start"), perDay=document.getElementById("perDay"), reviewDow=document.getElementById("reviewDow"),
+      offDays=document.getElementById("offDays"), exam=document.getElementById("exam"), lessons=document.getElementById("lessons");
+document.getElementById("apply").onclick=()=>render(readForm());
+document.getElementById("reset").onclick=()=>{fill(DEFAULTS);render(DEFAULTS);};
+fill(DEFAULTS); render(DEFAULTS);
+</script>
+</body>
+</html>

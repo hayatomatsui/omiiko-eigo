@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="supply supplies 供給 備品 stationery 英単語 学習塾omiiko">
+<title>supply を覚える｜学習塾omiiko</title>
+<style>
+body{margin:0;font-family:"Hiragino Sans","Yu Gothic",sans-serif;background:#fbf6f5;color:#222}
+header{background:#d9555c;color:#fff;padding:18px 20px}header h1{margin:0;font-size:26px}header p{margin:4px 0 0}
+nav{display:flex;gap:8px;padding:12px 16px;flex-wrap:wrap}
+nav button{border:2px solid #d9555c;background:#fff;color:#d9555c;border-radius:20px;padding:8px 14px;font-size:15px;cursor:pointer}
+nav button.on{background:#d9555c;color:#fff}
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.card{background:#fff;border-radius:14px;padding:16px 18px;margin:14px 0;border:3px solid #eee}
+.r{border-color:#d9555c}.b{border-color:#2f6fb5}.k{border-color:#333}.y{border-color:#e0a400}
+h2{margin:0 0 8px;font-size:19px}.r h2{color:#d9555c}.b h2{color:#2f6fb5}.y h2{color:#a07400}
+table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid #f0e4e2}td:first-child{font-weight:bold}
+.flip{min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;font-size:24px}
+.flip small{color:#888;font-size:14px;margin-top:10px}
+.big{font-size:22px;margin:8px 0 14px}
+.opts{display:grid;gap:10px}
+.opts button{font-size:17px;padding:12px;border-radius:10px;border:2px solid #ccc;background:#fff;cursor:pointer;text-align:left}
+.ok{background:#e4f5e6!important;border-color:#3a9a4a!important}.ng{background:#fbe3e3!important;border-color:#d9555c!important}
+.fb{margin-top:12px;font-size:16px;min-height:24px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.next{background:#2f6fb5;color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:16px;cursor:pointer}
+.score{color:#555}
+</style></head><body>
+<header><h1>supply を覚える</h1><p>核のイメージ：足りないところを満たす　（共通テスト追試：stationery supplies）</p></header>
+<nav><button data-v="learn" class="on">① 読む</button><button data-v="cards">② カード</button><button data-v="quiz">③ クイズ</button></nav>
+<main>
+<section id="learn">
+ <div class="card"><h2>まず全体像</h2>足りないところを「満たす」のが supply。<br>満たすための<b>物</b> → <b>supplies</b>（備品・物資）<br>満たす<b>量や流れ</b> → <b>supply</b>（供給）<br>満たす<b>動作</b> → 動詞 <b>supply</b>（供給する・与える）</div>
+ <div class="card r"><h2>supplies（複数形）＝ 必要な物・備品・物資</h2><table id="t1"></table></div>
+ <div class="card b"><h2>supply（単数）＝ 供給・供給量</h2><table id="t2"></table></div>
+ <div class="card k"><h2>動詞 supply ＝ 供給する・与える</h2><table id="t3"></table></div>
+ <div class="card y"><h2>つづりに注意</h2><b>stationery（e）＝ 文房具</b><br>stationary（a）＝ 止まっている<br>覚え方：e は letter（便せん）の e</div>
+</section>
+<section id="cards" hidden>
+ <div class="card flip" id="flip"></div>
+ <div class="row"><button class="next" id="prevC">← 前</button><span class="score" id="cnum"></span><button class="next" id="nextC">次 →</button></div>
+</section>
+<section id="quiz" hidden>
+ <div class="card"><div class="score" id="qnum"></div><div class="big" id="qtext"></div><div class="opts" id="opts"></div><div class="fb" id="fb"></div>
+ <div class="row"><span class="score" id="qscore"></span><button class="next" id="nextQ">次の問題</button></div></div>
+</section>
+</main>
+<script>
+const T1=[["stationery supplies","文房具"],["school supplies","学用品"],["office supplies","事務用品"],["medical supplies","医療物資"],["food supplies","食料"]];
+const T2=[["supply and demand","需要と供給（語順が逆！）"],["the water supply","水の供給・水道"],["be in short supply","不足している"],["a supply of A","Aの蓄え・ひと揃い"],["Masks were in short supply.","マスクが不足していた。"],["Prices depend on supply and demand.","価格は需要と供給で決まる。"]];
+const T3=[["supply A with B","A に B を与える"],["supply B to A","B を A に与える（前置詞の入れ替え）"],["The school supplies students with tablets.","学校は生徒にタブレットを支給する。"],["The farm supplies vegetables to local shops.","その農場は地元の店に野菜を供給している。"]];
+
+function fill(id,arr){document.getElementById(id).innerHTML=arr.map(([e,j])=>`<tr><td>${e}</td><td>${j}</td></tr>`).join("")}
+fill("t1",T1);fill("t2",T2);fill("t3",T3);
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));["learn","cards","quiz"].forEach(v=>document.getElementById(v).hidden=v!==b.dataset.v)});
+const C=[...T1,...T2,...T3];let ci=0,back=false;const flip=document.getElementById("flip");
+function showC(){const [e,j]=C[ci];flip.innerHTML=back?`${j}<small>${e}</small>`:`${e}<small>タップで意味</small>`;document.getElementById("cnum").textContent=`${ci+1} / ${C.length}`}
+flip.onclick=()=>{back=!back;showC()};
+document.getElementById("nextC").onclick=()=>{ci=(ci+1)%C.length;back=false;showC()};
+document.getElementById("prevC").onclick=()=>{ci=(ci-1+C.length)%C.length;back=false;showC()};showC();
+const Q=[
+["「文房具」は？",["stationery supplies","stationary supplies","stationery supply"],0,"文房具は stationery（e）。物の意味なので supplies と s がつく。"],
+["school supplies の意味は？",["学校の供給","学用品","学校の予算"],1,"物の意味の supplies ＝ 備品・用品。"],
+["medical supplies の意味は？",["医療物資","医療費","医療の需要"],0,"supplies ＝ 必要な物・物資。"],
+["「需要と供給」を英語で言うと？",["demand and supply","supply and demand","supplies and demands"],1,"英語では supply が先。語順が日本語と逆。"],
+["Masks were in short ___.",["supplies","supply","supplied"],1,"be in short supply ＝ 不足している。この形は単数の supply。"],
+["The school supplies students ___ tablets.",["with","to","for"],0,"supply A with B ＝ A に B を与える。"],
+["The farm supplies vegetables ___ local shops.",["with","to","from"],1,"supply B to A ＝ B を A に供給する。"],
+["stationary の意味は？",["文房具","止まっている","便せん"],1,"a のほうは「止まっている」。文房具は e（letter の e）。"],
+["the water supply の意味は？",["水の供給・水道","水の備品","水の需要"],0,"量や流れの意味の supply ＝ 供給。"],
+["supply の核のイメージは？",["与えて減らす","足りないところを満たす","上に積み上げる"],1,"満たす物 → supplies、満たす量 → supply（供給）。"]];
+let order=[],qi=0,score=0,done=false;
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
+function startQ(){order=shuffle([...Q.keys()]);qi=0;score=0;showQ()}
+function showQ(){done=false;const [t,o,a]=Q[order[qi]];document.getElementById("qnum").textContent=`第${qi+1}問 / ${Q.length}`;document.getElementById("qtext").textContent=t;document.getElementById("fb").textContent="";
+ document.getElementById("qscore").textContent=`正解 ${score}`;const box=document.getElementById("opts");box.innerHTML="";
+ o.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s;b.onclick=()=>answer(i,b);box.appendChild(b)});document.getElementById("nextQ").textContent=qi===Q.length-1?"結果を見る":"次の問題"}
+function answer(i,b){if(done)return;done=true;const [t,o,a,ex]=Q[order[qi]];const bs=document.querySelectorAll("#opts button");bs[a].classList.add("ok");
+ if(i===a){score++;document.getElementById("fb").textContent="正解！ "+ex}else{b.classList.add("ng");document.getElementById("fb").textContent="おしい。 "+ex}
+ document.getElementById("qscore").textContent=`正解 ${score}`;}
+let ended=false;
+document.getElementById("nextQ").onclick=()=>{if(ended){ended=false;startQ();return}if(!done)return;qi++;if(qi>=Q.length){ended=true;document.getElementById("qnum").textContent="";document.getElementById("qtext").textContent=`おわり！ ${Q.length}問中 ${score}問正解`;document.getElementById("opts").innerHTML="";document.getElementById("fb").textContent=score===Q.length?"完ぺき！":"間違えた所は「① 読む」で見直そう。";document.getElementById("nextQ").textContent="もう一度";return}showQ()};
+startQ();
+</script></body></html>
